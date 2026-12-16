@@ -14,3 +14,7 @@
 - `build.py` 调用 `dotnet publish`，读取发行清单，打包 .NET 运行时、程序、PNG 和 WAV。离线文件使用 Blob 模块，打包时将运行时脚本中的 `import.meta.url` 定位基准改为 `document.baseURI`。所有模块由内存中的资源加载器提供，HTML 内嵌运行时和第三方许可声明。
 - 画布按 CSS 像素映射实际设备像素，像素比最高为 3。触控坐标按同一比例缩放。首次触摸后创建音频上下文。
 - 回归测试可使用 `python3 Tools/Web/smoke.py Builds/Web/Tidewhirl.html`。需要 Python Playwright 及 Chromium，可用 `CHROMIUM` 指定已安装的可执行文件。脚本在离线浏览器中仅注入 HTML，检查是否有额外 HTTP 请求、启动异常和空画面。它不会启用真实网络，也不会验证商店包或本地文件协议。
+
+## 回放第一关
+
+安装 Playwright 并准备 Chromium 后，运行 `python3 Tools/Web/playthrough.py Builds/Web/index.html`。测试将依次点击首关的十组换位，核验三星存档和第二关解锁，再切换地图与每日挑战。默认截图目录为 `Docs/Preview`，可通过 `--out` 更改。测试固定浏览器动画的时间步长以加快回放。若改动首关布局，应重新记录实际通过路径。
