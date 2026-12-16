@@ -136,3 +136,29 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Tidewhirl standalone verification projects and generated binaries
+!/Tests/**/*.csproj
+!/Tools/**/*.csproj
+node_modules/
+bin/
+obj/
+__pycache__/
+ArtSource/Fonts/static*.ttf
+/Store/out/
+/Assets/Resources/PublicLinks.json
+/Assets/Resources/PublicLinks.json.meta
+*.ipa
+*.xcarchive/
+*.p12
+*.mobileprovision
+*.p8
+*.pem
+*.jks
+*.keystore
+*.key
+*.env
+*.env.*
+*.ulf
+*.alf
+*.secrets.json
