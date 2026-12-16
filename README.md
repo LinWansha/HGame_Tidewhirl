@@ -1,5 +1,8 @@
 # HGame_Tidewhirl
 
+**[Play Tidewhirl · 免登录在线试玩](https://tidewhirl.mildwalnut512.chatgpt.site)**
+用手机或电脑浏览器打开即可。滑动相邻宝石，或依次点选两枚宝石。进度保存在当前浏览器中。
+
 **Tidewhirl** 是一款面向海外英语市场的竖屏海岛三消游戏，使用 Unity 6.3 LTS。六座岛屿共 120 关，另有每日 25 步挑战和不限步数的 Zen 模式。进度保存在本机。当前版本没有账号、广告或内购。
 
 <p align="center">

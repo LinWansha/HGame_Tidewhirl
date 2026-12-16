@@ -1,5 +1,13 @@
 # 离线试玩包
 
+## 公开试玩页
+
+[Tidewhirl 在线试玩](https://tidewhirl.mildwalnut512.chatgpt.site) 对访客开放。使用手机或电脑的现代浏览器即可。首次打开需下载游戏文件，存档按网址和浏览器分别保存。早期云开发环境的预览链接需要登录，不能用来分发试玩版。
+
+公开版使用 `python3 Tools/Web/build.py Builds/Web/index.html` 生成的单文件，作为静态网站的 `dist/index.html` 部署。更新游戏后需重建并重新发布。发布后用未登录的客户端检查首页返回 HTTP 200、没有跳转到登录页，再比对解压后的响应正文与本地构建文件的 SHA-256 摘要。
+
+## 本地构建
+
 `Web.csproj` 直接编译 `Assets/Scripts/Core` 和 `Assets/Scripts/View`。浏览器端只提供画布、音效、输入、链接和本机存档。Unity 的宿主、Player、触控安全区和签名发布流程仍需单独验证。这个 HTML 不作为 Google Play 或 App Store 的提交包。
 
 ## 构建和运行
