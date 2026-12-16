@@ -1,0 +1,20 @@
+Swap a pair of gems to start a chain reaction. Each time a match clears, new gems fall into place. Look for a second match underneath the first and let one move do twice the work.
+
+Tidewhirl is an offline match-3 puzzle game set across six islands. Your trip starts in Palm Cove. Follow the island map through 120 levels, earning stars as you go.
+
+Read the board
+Slide a gem up, down, left, or right to line up at least three of the same color. Check the goals before you swap. Some levels ask for specific colors, others need a target score, and some have layers of sand to clear. Match directly over a sandy square to uncover the sea beneath it.
+
+Set up special gems
+• Four in a line creates a sweeper for a row or column.
+• A T or an L creates a burst that clears nearby gems.
+• Five in a line creates a rainbow pearl. Swap it with a gem to clear that color.
+• Swap two special gems together for a bigger effect.
+
+Pick your moment
+Charge Whirl by making cascades and special gems. Once it’s ready, tap Whirl to shuffle the board. Or select a regular gem first and tap Whirl to turn it into a rainbow pearl. You can also tap Hint to see a possible move.
+
+Play a quick round or take your time
+Try to beat your Daily run score in 25 moves. A new board appears each day at midnight UTC. In Zen mode, you have unlimited moves to experiment with longer chains.
+
+Tidewhirl saves unlocked levels, stars, best scores, and your sound setting on this device. You can play offline without an account. There are no ads or in-app purchases.

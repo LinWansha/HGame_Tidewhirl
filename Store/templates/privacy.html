@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Privacy policy | Tidewhirl</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #eff9fd; color: #183954; font: 1.05rem/1.62 system-ui, sans-serif; overflow-wrap: anywhere }
+    header { color: white; background: radial-gradient(ellipse at 95% 68%,#15768a 0%,transparent 65%),#103860 }
+    header > div, main, footer { width: min(100% - 2rem, 43rem); margin: auto }
+    header > div { padding: 1.4rem 0 4rem }
+    .brand { display: flex; gap: .6rem; align-items: center; font-size: 1.35rem; font-weight: 800; letter-spacing: -.03em }
+    .icon { width: 2.2rem; height: 2.2rem; border: .37rem solid #7de9de; border-top-color: #ffdc80; border-radius: 50%; transform: rotate(-16deg) }
+    .icon::after { content: ""; display: block; width: .72rem; height: .72rem; border-radius: 50%; background: white; margin: .37rem auto }
+    h1, h2 { line-height: 1.2; letter-spacing: -.03em }
+    h1 { margin: 1.4rem 0 .45rem; font-size: clamp(2rem,8vw,3rem) }
+    h2 { font-size: 1.4rem; color: #103860; margin: 0 0 .5rem }
+    header p, main p { margin: 0 }
+    main { margin-top: -2.3rem; border-radius: 1.4rem; background: white; padding: clamp(1.2rem,5vw,2.2rem); box-shadow: 0 .5rem 2rem #1048780c }
+    section + section { border-top: 1px solid #dbeaf1; margin-top: 1.4rem; padding-top: 1.4rem }
+    p + p { margin-top: .8rem }
+    a { color: #005e73; font-weight: 700; text-underline-offset: .18em }
+    a:focus-visible { outline: .2rem solid #a3480b; outline-offset: .2rem }
+    footer { font-size: .94rem; padding: 1.4rem 0 2.8rem }
+    footer p { margin: 0 0 .55rem }
+    @media print { header, main { background: white; color: #183954; box-shadow: none } }
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="brand"><span class="icon" aria-hidden="true"></span>Tidewhirl</div>
+    <h1>Privacy policy</h1>
+    <p>Effective {{EFFECTIVE_DATE}}</p>
+  </div>
+</header>
+<main>
+  <section>
+    <h2>Who this covers</h2>
+    <p>{{PUBLISHER_NAME}} publishes the Tidewhirl mobile game. This policy covers how we handle information when you play, visit our web pages, or contact support.</p>
+  </section>
+  <section>
+    <h2>Playing on your device</h2>
+    <p>Tidewhirl works offline, without an account, ads, or in-app purchases. The game saves your highest unlocked level, stars for each level, the Daily run date and best score, your Zen best score, and your sound preference on your device. It uses your device’s UTC date to select the daily puzzle.</p>
+    <p>We use those values to restore progress, show personal records, and remember your settings. The game does not send these saves to us. We do not sell this information or use it for advertising.</p>
+    <p>{{APP_SERVICES}}</p>
+  </section>
+  <section>
+    <h2>Removing your save</h2>
+    <p>Local records remain on your device until overwritten or removed. On Android, clear Tidewhirl’s app storage in system settings. On iPhone, choose Delete App in iPhone Storage. Offloading the app keeps its documents and data. Removing app data can permanently erase your progress.</p>
+    <p>Your device may include app data in backups, depending on your settings. You can manage those copies with your backup provider. We cannot access or recover them for you.</p>
+  </section>
+  <section>
+    <h2>Visiting these pages</h2>
+    <p>The Support and Privacy links open pages in your browser. {{WEBSITE_DATA}}</p>
+  </section>
+  <section>
+    <h2>Contacting us</h2>
+    <p>If you email us, we receive your address, message, and any attachments you choose to send. We use them to respond to your request and investigate problems. Please avoid sending sensitive information.</p>
+    <p>{{SUPPORT_HANDLING}}</p>
+    <p>For a privacy question or a request to access, correct, or delete information you sent us, email <a href="mailto:{{PUBLIC_EMAIL}}">{{PUBLIC_EMAIL}}</a>.</p>
+  </section>
+</main>
+<footer>
+  <p>{{PUBLISHER_NAME}} · Tidewhirl</p>
+  <a href="{{SUPPORT_URL}}">Player support</a>
+</footer>
+</body>
+</html>

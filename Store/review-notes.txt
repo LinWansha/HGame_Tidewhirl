@@ -1,0 +1,8 @@
+Tidewhirl is a single-player offline puzzle game. No sign-in, test account, subscription, or purchase is required. All campaign levels unlock through normal play. The game contains no ads or in-app purchases.
+
+1. On the first board, swipe one gem toward an adjacent gem to make a horizontal or vertical line of at least three. Tap Hint to see a valid swap. Complete the goals shown above the board to advance.
+2. Try a line of four or five, or an intersecting T or L, to create a special gem. Cascades and special gems charge Whirl. When charged, tap Whirl to shuffle the board. Or select a regular gem first and tap Whirl to turn it into a rainbow pearl.
+3. Tap Pause in the top left for Island map, How to play, sound settings, Daily run, and Zen mode. Select a mode and tap Play to start it. Daily run uses the device's UTC date to choose a puzzle with 25 moves. Zen mode allows unlimited moves.
+4. Level progress, stars, best scores, and the sound setting are saved locally. To check this, complete a level, change the sound setting, and reopen the game.
+
+Gameplay works in airplane mode. Select Pause, then Info, to find Support and Privacy. These links open external web pages and require an internet connection.
