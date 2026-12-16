@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: 6f33be9424be569aa05576f743f17263
+AudioImporter:
+  externalObjects: {}
+  serializedVersion: 8
+  forceToMono: 1
+  preloadAudioData: 1
+  ambisonic: 0
+  3D: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

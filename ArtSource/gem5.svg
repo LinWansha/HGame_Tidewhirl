@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient gradientUnits="userSpaceOnUse" id="rim" x1="42" y1="3" x2="54" y2="96"><stop stop-color="#ffed85" offset="0.000"/><stop stop-color="#ff9220" offset=".25"/><stop stop-color="#ef5500" offset=".5"/><stop stop-color="#c63401" offset=".77"/><stop stop-color="#b72a09" offset=".92"/><stop stop-color="#ff7e08" offset="1.000"/></linearGradient>
+<linearGradient gradientUnits="userSpaceOnUse" id="side" x1="33" y1="4" x2="60" y2="90"><stop stop-color="#fff7ae" offset="0.000"/><stop stop-color="#ffac2a" offset=".3"/><stop stop-color="#ff7c05" offset=".63"/><stop stop-color="#ff4e00" offset=".88"/><stop stop-color="#ff921c" offset="1.000"/></linearGradient>
+<radialGradient gradientUnits="userSpaceOnUse" id="petals" cx="0" cy="0" r="1" gradientTransform="translate(50 54) rotate(0) scale(45 45)"><stop stop-color="#bc2718" offset="0.000"/><stop stop-color="#f14602" offset=".41"/><stop stop-color="#ff7a00" offset=".66"/><stop stop-color="#ff8502" offset=".85"/><stop stop-color="#ff6c00" offset="1.000"/></radialGradient>
+<radialGradient gradientUnits="userSpaceOnUse" id="petal" cx="0" cy="0" r="1" gradientTransform="translate(46 20) rotate(0) scale(24 24)"><stop stop-color="#ffb000" offset="0.000"/><stop stop-color="#ff8906" offset=".62"/><stop stop-color="#ff6700" offset=".9"/><stop stop-color="#ff5000" offset="1.000"/></radialGradient>
+<radialGradient gradientUnits="userSpaceOnUse" id="core" cx="0" cy="0" r="1" gradientTransform="translate(46 49) rotate(0) scale(13 14)"><stop stop-color="#ffff8f" offset="0.000"/><stop stop-color="#ffff3d" offset=".31"/><stop stop-color="#ffc000" offset=".79"/><stop stop-color="#ff7f02" offset="1.000"/></radialGradient>
+<radialGradient gradientUnits="userSpaceOnUse" id="throat" cx="0" cy="0" r="1" gradientTransform="translate(49 54) rotate(0) scale(18 18)"><stop stop-color="#dc3911" offset="0.000"/><stop stop-color="#fa5707" offset=".63"/><stop stop-color="#ff8a05" offset="1.000"/></radialGradient>
+<radialGradient gradientUnits="userSpaceOnUse" id="glow" cx="0" cy="0" r="1" gradientTransform="translate(74 73) rotate(-50) scale(22 16)"><stop stop-color="#ffe744" offset="0" stop-opacity="1"/><stop stop-color="#ffc40b" offset=".39" stop-opacity=".91"/><stop stop-color="#ffa401" offset="1" stop-opacity="0"/></radialGradient>
+<linearGradient gradientUnits="userSpaceOnUse" id="shine" x1="36" y1="7" x2="41" y2="50"><stop stop-color="#fffff4" offset="0" stop-opacity=".8"/><stop stop-color="#ffe3a7" offset=".43" stop-opacity=".62"/><stop stop-color="#fff186" offset=".88" stop-opacity=".16"/><stop stop-color="#ffffd0" offset="1" stop-opacity="0"/></linearGradient>
+</defs>
+<g transform="translate(1 2) scale(0.98 1)"><path d="M30 26C29-4 71-4 70 26C100 14 109 56 80 62C100 86 66 110 50 84C34 110 0 86 20 62C-9 56 0 14 30 26Z" fill="#021343" opacity="0.48"/></g>
+<path d="M30 26C29-4 71-4 70 26C100 14 109 56 80 62C100 86 66 110 50 84C34 110 0 86 20 62C-9 56 0 14 30 26Z" fill="url(#rim)"/>
+<g transform="translate(1.3999999999999986 1) scale(0.972 0.94)"><path d="M30 26C29-4 71-4 70 26C100 14 109 56 80 62C100 86 66 110 50 84C34 110 0 86 20 62C-9 56 0 14 30 26Z" fill="url(#side)"/></g>
+<path d="M32 30C29 2 71 2 68 30C92 18 104 53 75 57C95 80 63 100 50 77C37 100 5 80 25 57C-4 53 8 18 32 30Z" fill="url(#petals)"/>
+<defs><clipPath id="flower"><path d="M32 30C29 2 71 2 68 30C92 18 104 53 75 57C95 80 63 100 50 77C37 100 5 80 25 57C-4 53 8 18 32 30Z"/></clipPath></defs>
+<g clip-path="url(#flower)">
+<g transform="rotate(0 50 49)"><path d="M35 32Q26 9 50 8Q74 9 65 32L50 47Z" fill="url(#petal)"/></g><g transform="rotate(72 50 49)"><path d="M35 32Q26 9 50 8Q74 9 65 32L50 47Z" fill="url(#petal)"/></g><g transform="rotate(144 50 49)"><path d="M35 32Q26 9 50 8Q74 9 65 32L50 47Z" fill="url(#petal)"/></g><g transform="rotate(216 50 49)"><path d="M35 32Q26 9 50 8Q74 9 65 32L50 47Z" fill="url(#petal)"/></g><g transform="rotate(288 50 49)"><path d="M35 32Q26 9 50 8Q74 9 65 32L50 47Z" fill="url(#petal)"/></g>
+<g transform="rotate(0 50 49)"><path d="M37 37Q32 32 31 23Q31 31 4 30Q23 26 34 37L42 43Z" fill="#fa4b00" opacity="0.78"/></g><g transform="rotate(72 50 49)"><path d="M37 37Q32 32 31 23Q31 31 4 30Q23 26 34 37L42 43Z" fill="#fa4b00" opacity="0.78"/></g><g transform="rotate(144 50 49)"><path d="M37 37Q32 32 31 23Q31 31 4 30Q23 26 34 37L42 43Z" fill="#fa4b00" opacity="0.78"/></g><g transform="rotate(216 50 49)"><path d="M37 37Q32 32 31 23Q31 31 4 30Q23 26 34 37L42 43Z" fill="#fa4b00" opacity="0.78"/></g><g transform="rotate(288 50 49)"><path d="M37 37Q32 32 31 23Q31 31 4 30Q23 26 34 37L42 43Z" fill="#fa4b00" opacity="0.78"/></g>
+<path d="M5 55Q29 34 91 41L87 0H4Z" fill="url(#shine)"/>
+<path d="M33 44H90V92H33Z" fill="url(#glow)"/>
+</g>
+<g transform="rotate(0 50 49)"><path d="M46 44Q41 33 41 26L50 42L57 29Q56 38 53 41Z" fill="#ffce1e" opacity="0.71"/></g><g transform="rotate(72 50 49)"><path d="M46 44Q41 33 41 26L50 42L57 29Q56 38 53 41Z" fill="#ffce1e" opacity="0.71"/></g><g transform="rotate(144 50 49)"><path d="M46 44Q41 33 41 26L50 42L57 29Q56 38 53 41Z" fill="#ffce1e" opacity="0.71"/></g><g transform="rotate(216 50 49)"><path d="M46 44Q41 33 41 26L50 42L57 29Q56 38 53 41Z" fill="#ffce1e" opacity="0.71"/></g><g transform="rotate(288 50 49)"><path d="M46 44Q41 33 41 26L50 42L57 29Q56 38 53 41Z" fill="#ffce1e" opacity="0.71"/></g>
+<circle cx="50" cy="53" r="16" fill="#d44902" opacity="0.61"/>
+<circle cx="50" cy="51" r="14" fill="url(#throat)"/>
+<circle cx="50" cy="51" r="12" fill="url(#core)"/>
+<ellipse cx="46" cy="46.5" rx="4.9" ry="2.84" transform="rotate(-33 46 46.5)" fill="#fffff2" opacity="0.96"/>
+<circle cx="52.5" cy="45" r="1.38" fill="#fffdeb" opacity="0.95"/>
+<path d="M8 43Q7 26 25 27M34 22Q37 5 54 8M74 27Q85 23 92 36" fill="none" stroke="#fffcc1" stroke-width="2.17" opacity="0.88"/>
+<path d="M18 76Q20 88 31 89M65 89Q77 88 81 77" fill="none" stroke="#ffa924" stroke-width="2.37" opacity="0.88"/>
+<ellipse cx="45" cy="17" rx="8.7" ry="4.06" transform="rotate(-21 45 17)" fill="#fffef4"/>
+<circle cx="57" cy="17" r="2.34" fill="#fff9d7"/>
+<ellipse cx="17" cy="37" rx="7.2" ry="3.95" transform="rotate(-34 17 37)" fill="#fffdf1"/>
+<circle cx="14" cy="47" r="2.18" fill="#ffecd3" opacity="0.83"/>
+<ellipse cx="79" cy="32" rx="5.2" ry="2.37" transform="rotate(14 79 32)" fill="#ffefe1" opacity="0.86"/>
+<ellipse cx="25" cy="71" rx="2.72" ry="5.2" transform="rotate(15 25 71)" fill="#ffecb9" opacity="0.79"/>
+<ellipse cx="74" cy="78" rx="6.5" ry="1.92" transform="rotate(-48 74 78)" fill="#fff686" opacity="0.84"/>
+<circle cx="67" cy="83" r="1.56" fill="#ffe68f" opacity="0.87"/>
+</svg>

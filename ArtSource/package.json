@@ -1,0 +1,6 @@
+{
+  "name":"tidewhirl-art",
+  "private":true,
+  "scripts":{"build":"node make.cjs"},
+  "dependencies":{"@resvg/resvg-js":"2.6.2","opentype.js":"1.3.4","pngjs":"7.0.0"}
+}
