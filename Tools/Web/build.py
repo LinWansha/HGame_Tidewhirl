@@ -10,7 +10,7 @@ import subprocess
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-RES = ROOT / 'Assets' / 'Resources'
+RES = ROOT / 'Client' / 'Tidewhirl' / 'Assets' / 'Resources'
 PUBLISH = HERE / 'bin/Release/net8.0/publish/wwwroot/_framework'
 
 

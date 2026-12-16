@@ -21,11 +21,28 @@
 - 连锁与特殊棋子为 **Whirl** 充能。满五格后，直接点 Whirl 可重排。先点一枚普通棋子再点 Whirl，可将它变成彩虹珍珠。两种操作均不消耗移动步数。
 - 左上角暂停菜单可切换模式、查看教程和控制声音。右上角地图可重玩已解锁关卡。Daily run 按 UTC 日期生成。Zen mode 记录单局最高分。
 
+## 仓库结构
+
+**Unity Hub 只需添加 [Client/Tidewhirl/](Client/Tidewhirl/)**。Git 操作、测试和构建命令都从仓库根目录执行。
+
+```text
+HGame_Tidewhirl/
+├── Client/Tidewhirl/       Unity 6 客户端
+│   ├── Assets/             场景、脚本和运行时资源
+│   ├── Packages/           Unity 依赖
+│   └── ProjectSettings/    引擎版本和平台配置
+├── ArtSource/              美术源文件和生成脚本
+├── Docs/                   产品调研、设计、工程文档和验证记录
+├── Store/                  商店文案、发行素材和支持页模板
+├── Tests/                  规则测试和交互回放
+└── Tools/                  Unity 打包、网页试玩构建和工程检查
+```
+
 ## 在本地运行
 
-**Unity**　用 Unity Hub 打开仓库根目录，安装 `6000.3.30f1` 和对应平台模块，打开 `Assets/Scenes/Main.unity`，选择竖屏并运行。场景由脚本在运行时初始化。命令行构建和签名配置见 [Unity 构建](Docs/Unity构建.md)。
+**Unity**　用 Unity Hub 安装 `6000.3.30f1` 和对应平台模块，选择 `Client/Tidewhirl/`，在编辑器中打开 [Assets/Scenes/Main.unity](Client/Tidewhirl/Assets/Scenes/Main.unity)，选择竖屏并运行。场景由脚本在运行时初始化。命令行构建和签名配置见 [Unity 构建](Docs/Unity构建.md)。
 
-**浏览器**　安装 .NET 8 SDK 和 Python 3.9+，在根目录执行下列命令。首次构建需还原 NuGet 依赖。生成的 HTML 可独立保存，运行时无需联网。
+**浏览器**　安装 .NET 8 SDK 和 Python 3.9+，在仓库根目录执行下列命令。首次构建需还原 NuGet 依赖。生成的 HTML 可独立保存，运行时无需联网。
 
 ```sh
 python3 Tools/Web/build.py Builds/Web/index.html

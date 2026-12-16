@@ -8,7 +8,7 @@
 
 ## 本地构建
 
-`Web.csproj` 直接编译 `Assets/Scripts/Core` 和 `Assets/Scripts/View`。浏览器端只提供画布、音效、输入、链接和本机存档。Unity 的宿主、Player、触控安全区和签名发布流程仍需单独验证。这个 HTML 不作为 Google Play 或 App Store 的提交包。
+`Web.csproj` 通过仓库根目录的 [Directory.Build.props](../../Directory.Build.props) 读取 [Client/Tidewhirl/Assets](../../Client/Tidewhirl/Assets/) 下的 `Scripts/Core` 与 `Scripts/View`。浏览器端只提供画布、音效、输入、链接和本机存档。Unity 的宿主、Player、触控安全区和签名发布流程仍需单独验证。这个 HTML 不作为 Google Play 或 App Store 的提交包。
 
 ## 构建和运行
 

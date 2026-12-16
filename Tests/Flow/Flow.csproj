@@ -6,7 +6,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../../Assets/Scripts/Core/*.cs" />
-    <Compile Include="../../Assets/Scripts/View/*.cs" />
+    <Compile Include="$(TidewhirlAssets)/Scripts/Core/*.cs" />
+    <Compile Include="$(TidewhirlAssets)/Scripts/View/*.cs" />
   </ItemGroup>
 </Project>

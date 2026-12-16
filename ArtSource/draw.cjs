@@ -1,9 +1,12 @@
 // Small vector drawing library shared by the in-game UI and store artwork.
 const ot=require('opentype.js'), fs=require('fs'), {Resvg}=require('@resvg/resvg-js');
 const {PNG}=require('pngjs');
+const {join,dirname}=require('node:path');
+const assets=join(__dirname,'..','Client','Tidewhirl','Assets');
+const out=join(assets,'Resources','Art'), record={};
 const ink='#66382c', bean='#532f32', white='#fffceb', coral='#ff6151', sea='#049a9a';
 const fonts={};
-for (const w of [550,650,700]) fonts[w]=ot.loadSync('Fonts/static'+w+'.ttf');
+for (const w of [550,650,700]) fonts[w]=ot.loadSync(join(__dirname,'Fonts','static'+w+'.ttf'));
 function paint(fill,s,n=1){return 'fill="'+fill+'"'+(s?' stroke="'+s+'" stroke-width="'+n+'"':'')}
 function path(d,...a){return '<path d="'+d+'" '+paint(...a)+'/>'}
 function r(x,y,w,h,b,...a){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+b+'" '+paint(...a)+'/>'}
@@ -17,9 +20,8 @@ function star(x,y,z,c=white,s,n){return g(x,y,path('M0-10Q.8-10 2-4L3-3Q4-2 9-1Q
 function svg(w,h,art){return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" stroke-linecap="round" stroke-linejoin="round">'+art+'</svg>'}
 function png(src,filename,width,alpha=true){
  const render=new Resvg(src,{fitTo:{mode:'width',value:Math.round(width)}}).render().asPng();
+ fs.mkdirSync(dirname(filename),{recursive:true});
  fs.writeFileSync(filename,alpha?render:PNG.sync.write(PNG.sync.read(render),{colorType:2}));
 }
-const out='../Assets/Resources/Art/', record={};
-function sprite(id,w,h,a,scale=3){record[id]=[w,h];png(svg(w,h,a),out+id+'.png',w*scale)}
-function food(i){return fs.readFileSync('food'+i+'.svg','utf8').replace(/<\?xml.*?\?>/g,'').replace(/<svg[^>]*>/,'<g>').replace('</svg>','</g>')}
-module.exports={r,e,path,g,grad,u,txt,lettering,star,ink,bean,white,coral,sea,svg,png,sprite,out,record,food}
+function sprite(id,w,h,a,scale=3){record[id]=[w,h];png(svg(w,h,a),join(out,id+'.png'),w*scale)}
+module.exports={r,e,path,g,grad,u,txt,lettering,star,ink,bean,white,coral,sea,svg,png,sprite,assets,out,record}

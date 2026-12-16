@@ -1,7 +1,8 @@
 """Original short UI chimes and marimba tones, synthesized without samples."""
 import math,struct,wave,pathlib
 rate=24000
-root=pathlib.Path(__file__).resolve().parents[1]/'Assets/Resources/Audio'
+root=pathlib.Path(__file__).resolve().parents[1]/'Client/Tidewhirl/Assets/Resources/Audio'
+root.mkdir(parents=True,exist_ok=True)
 def cue(name,notes,length=.28,slide=0.0,gap=.064):
     samples=[0.] * int((length+gap*len(notes))*rate)
     for i,freq in enumerate(notes):

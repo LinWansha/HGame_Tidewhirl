@@ -4,7 +4,9 @@
 
 用 Unity Hub 安装 [Unity 6000.3.30f1 LTS](https://unity.com/releases/editor/whats-new/6000.3.30f1)，修订号 `2fdaaa454674`。按所用方案[激活许可证](https://docs.unity.com/en-us/hub/manage-license)。在 Hub 增加 Android Build Support、Android SDK & NDK Tools、OpenJDK 和 iOS Build Support。使用 Hub 随附的 Android 工具链，确认 SDK Platforms 包含 API 36。
 
-在 Hub 打开仓库根目录，等待首次导入，在 Project 窗口打开 `Assets/Scenes/Main.unity`，选择竖屏比例并按 Play。场景没有预置物体，游戏通过 `RuntimeInitializeOnLoadMethod` 初始化。相机、声音和界面在运行时创建。项目使用内置渲染管线、Gamma 色彩空间、传统输入和本地资源。服务设置中关闭广告、分析、购买和崩溃上报。商店隐私声明仍需结合最终二进制与网络实测核对。
+在 Unity Hub 中选择“添加本地项目”，选中 [Client/Tidewhirl/](../Client/Tidewhirl/)，等待首次导入，在 Project 窗口打开 `Assets/Scenes/Main.unity`，选择竖屏比例并按 Play。场景没有预置物体，游戏通过 `RuntimeInitializeOnLoadMethod` 初始化。相机、声音和界面在运行时创建。项目使用内置渲染管线、Gamma 色彩空间、传统输入和本地资源。服务设置中关闭广告、分析、购买和崩溃上报。商店隐私声明仍需结合最终二进制与网络实测核对。
+
+下表中的 `Assets/`、`Packages/` 和 `ProjectSettings/` 均相对于 `Client/Tidewhirl/`。Unity 编辑器和工程内部的资源路径保持 `Assets/...`。从仓库根目录定位同一资源时加上 `Client/Tidewhirl/` 前缀。
 
 | 设置 | 位置与约定 |
 |---|---|
@@ -16,7 +18,7 @@
 
 ## 执行命令
 
-在仓库根目录使用 macOS 或 Linux 的 Bash。脚本会检测 Hub 默认路径。自定义安装可将 `UNITY_EDITOR` 指向 Unity **可执行文件**，macOS 需包含 `Unity.app/Contents/MacOS/Unity`。每次调用复制 Assets、Packages、ProjectSettings 到独立工作目录，退出时清理，避免签名信息写回源工程。首次导入可能较慢。日志位于 `Logs/unity-<模式>.log`。仅在命令返回成功后使用本次产物。
+在仓库根目录使用 macOS 或 Linux 的 Bash。脚本会检测 Hub 默认路径。自定义安装可将 `UNITY_EDITOR` 指向 Unity **可执行文件**，macOS 需包含 `Unity.app/Contents/MacOS/Unity`。每次调用只复制 `Client/Tidewhirl/` 内的 `Assets`、`Packages` 和 `ProjectSettings` 到仓库的 `Builds/` 临时子目录，退出时清理，避免签名信息写回源工程。首次导入可能较慢。日志位于 `Logs/unity-<模式>.log`。仅在命令返回成功后使用本次产物。
 
 | 命令 | 输入 | 产物 |
 |---|---|---|
@@ -38,7 +40,7 @@ Android 均使用 IL2CPP、ARM64、最低 API 26、目标 API 36。开发包可�
 | `ANDROID_KEYSTORE_PASS`、`ANDROID_KEY_PASS` | aab | 密钥库和对应私钥的密码 |
 | `APPLE_TEAM_ID` | ios | 已授权团队的 10 位大写字母与数字 ID。自动签名的凭据和权限在 Xcode 归档时验证 |
 
-正式构建临时写入 `Assets/Resources/PublicLinks.json`，包含 `support` 与 `privacy` 两个字符串字段，运行时通过 `Resources.Load<TextAsset>("PublicLinks")` 获取。开发包默认不嵌入发布链接。正式版本若缺少变量会停止。实际发布前在手机上打开两个入口，检查链接、目标内容和返回游戏操作。
+正式构建在临时工程内写入 `Assets/Resources/PublicLinks.json`，包含 `support` 与 `privacy` 两个字符串字段，运行时通过 `Resources.Load<TextAsset>("PublicLinks")` 获取。开发包默认不嵌入发布链接。正式版本若缺少变量会停止。实际发布前在手机上打开两个入口，检查链接、目标内容和返回游戏操作。
 
 ### iOS 归档
 

@@ -48,11 +48,12 @@ sealed class Screen : IPort
 
     internal static void CheckResources()
     {
+        string assetPath = Path.Combine("Client", "Tidewhirl", "Assets");
         var root = new DirectoryInfo(AppContext.BaseDirectory);
-        while (root != null && !Directory.Exists(Path.Combine(root.FullName, "Assets", "Resources")))
+        while (root != null && !Directory.Exists(Path.Combine(root.FullName, assetPath, "Resources")))
             root = root.Parent;
-        if (root == null) throw new IOException("Cannot locate project Assets.");
-        string assets = Path.Combine(root.FullName, "Assets");
+        if (root == null) throw new IOException($"Cannot locate {assetPath}.");
+        string assets = Path.Combine(root.FullName, assetPath);
         string dimensions = File.ReadAllText(Path.Combine(assets, "Scripts", "View", "Dimensions.cs"));
         foreach (string path in Directory.GetFiles(Path.Combine(assets, "Resources", "Art"), "*.png"))
         {

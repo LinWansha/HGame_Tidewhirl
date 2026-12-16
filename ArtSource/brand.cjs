@@ -1,9 +1,11 @@
 // High-resolution master art composed from the original gameplay jewels.
 const fs=require('fs')
-const {g,png,r,e,grad,svg,star,path:p,u}=require('./draw.cjs')
+const {join}=require('node:path')
+const artwork=join(__dirname,'..','Store','Artwork')
+const {assets,g,png,r,e,grad,svg,star,path:p,u}=require('./draw.cjs')
 const {logo}=require('./ui.cjs')
 function jewel(i,x,y,sz,rot) {
- const src=fs.readFileSync('gem'+i+'.svg','utf8').replace(/<svg.*?>/,'').replace('</svg>','')
+ const src=fs.readFileSync(join(__dirname,'gem'+i+'.svg'),'utf8').replace(/<svg.*?>/,'').replace('</svg>','')
   .replace(/id="(.*?)"/g,'id="g'+i+'$1"').replace(/url\(#(.*?)\)/g,'url(#g'+i+'$1)')
  return g(x,y,g(-50,-50,src),sz/100,rot)
 }
@@ -27,7 +29,7 @@ function banner(){
  return svg(1024,500,a)
 }
 module.exports=function(){
- png(icon(),'../Assets/Brand/AppIcon.png',1024,false)
- png(icon(),'../Store/Artwork/play-icon.png',512)
- png(banner(),'../Store/Artwork/feature.png',1024,false)
+ png(icon(),join(assets,'Brand','AppIcon.png'),1024,false)
+ png(icon(),join(artwork,'play-icon.png'),512)
+ png(banner(),join(artwork,'feature.png'),1024,false)
 }

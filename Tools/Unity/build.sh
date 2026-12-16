@@ -2,7 +2,11 @@
 # Run in a disposable copy so Unity cannot persist signing settings in the checkout.
 set -euo pipefail
 umask 077
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P)
+root=$(CDPATH= cd -- "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P)
+project="$root/Client/Tidewhirl"
+if [[ -n "${UNITY_EDITOR:-}" && "$UNITY_EDITOR" != /* ]]; then
+    UNITY_EDITOR="$PWD/$UNITY_EDITOR"
+fi
 cd "$root"
 fail() { printf 'Tidewhirl: %s\n' "$*" >&2; exit 1; }
 mode=${1:-}
@@ -33,7 +37,9 @@ elif [[ "$mode" == ios ]]; then
     [[ "$APPLE_TEAM_ID" =~ ^[A-Z0-9]{10}$ ]] || fail 'Check APPLE_TEAM_ID.'
     [[ ! -e Builds/iOS ]] || fail 'Move the previous Builds/iOS project before exporting again.'
 fi
-version=$(awk '/^m_EditorVersion:/{print $2}' ProjectSettings/ProjectVersion.txt)
+[[ -f "$project/ProjectSettings/ProjectVersion.txt" && -f "$project/Packages/manifest.json" ]] ||
+    fail 'Missing Unity project files under Client/Tidewhirl.'
+version=$(awk '/^m_EditorVersion:/{print $2}' "$project/ProjectSettings/ProjectVersion.txt")
 if [[ -z "${UNITY_EDITOR:-}" ]]; then
     case "$(uname -s)" in
         Darwin) UNITY_EDITOR="/Applications/Unity/Hub/Editor/$version/Unity.app/Contents/MacOS/Unity" ;;
@@ -42,15 +48,15 @@ if [[ -z "${UNITY_EDITOR:-}" ]]; then
 fi
 [[ -x "$UNITY_EDITOR" && -f "$UNITY_EDITOR" ]] ||
     fail "Set UNITY_EDITOR to the activated Unity $version executable."
-[[ -f Assets/Brand/AppIcon.png ]] || fail 'Missing Assets/Brand/AppIcon.png.'
-[[ ! -e Assets/Resources/PublicLinks.json ]] || fail 'PublicLinks.json must be generated at build time.'
+[[ -f "$project/Assets/Brand/AppIcon.png" ]] || fail 'Missing Client/Tidewhirl/Assets/Brand/AppIcon.png.'
+[[ ! -e "$project/Assets/Resources/PublicLinks.json" ]] || fail 'PublicLinks.json must be generated at build time.'
 
 mkdir -p Builds Logs
 export TIDEWHIRL_STAGING
 TIDEWHIRL_STAGING=$(mktemp -d "$root/Builds/unity-$mode-XXXXXXXX")
 trap 'rm -rf -- "$TIDEWHIRL_STAGING"' EXIT
 touch "$TIDEWHIRL_STAGING/.tidewhirl-staging"
-cp -R Assets Packages ProjectSettings "$TIDEWHIRL_STAGING/"
+cp -R "$project/Assets" "$project/Packages" "$project/ProjectSettings" "$TIDEWHIRL_STAGING/"
 log="$root/Logs/unity-$mode.log"
 "$UNITY_EDITOR" -batchmode -nographics -quit -projectPath "$TIDEWHIRL_STAGING" \
     -buildTarget "$target" -executeMethod "Tidewhirl.MobileBuild.$method" -logFile "$log" ||

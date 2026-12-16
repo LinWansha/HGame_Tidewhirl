@@ -9,6 +9,6 @@
     <DebugType>none</DebugType>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../../Assets/Scripts/Core/**/*.cs;../../Assets/Scripts/View/**/*.cs"/>
+    <Compile Include="$(TidewhirlAssets)/Scripts/Core/**/*.cs;$(TidewhirlAssets)/Scripts/View/**/*.cs"/>
   </ItemGroup>
 </Project>

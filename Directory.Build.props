@@ -2,6 +2,8 @@
   <!-- .NET 8's built-in SourceLink reader does not support Git SHA-256 object stores.
        Versioning and checkout are handled by the Git client outside of MSBuild. -->
   <PropertyGroup>
+    <!-- The CLI tests and WebAssembly preview compile the same sources as Unity. -->
+    <TidewhirlAssets>$(MSBuildThisFileDirectory)Client/Tidewhirl/Assets</TidewhirlAssets>
     <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
     <EnableSourceLink>false</EnableSourceLink>
   </PropertyGroup>
