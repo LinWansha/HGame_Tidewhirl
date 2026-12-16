@@ -1,0 +1,8 @@
+<Project>
+  <!-- .NET 8's built-in SourceLink reader does not support Git SHA-256 object stores.
+       Versioning and checkout are handled by the Git client outside of MSBuild. -->
+  <PropertyGroup>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <EnableSourceLink>false</EnableSourceLink>
+  </PropertyGroup>
+</Project>
